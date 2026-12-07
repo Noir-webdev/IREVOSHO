@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irevosho | AI Virtual Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+<section id="loginView" class="login-shell">
+  <div class="login-art">
+    <div class="brand brand-light"><span class="brand-mark"><i class="bi bi-stars"></i></span><span>irevosho</span></div>
+    <div class="art-copy">
+      <span class="eyebrow">A smarter way to learn</span>
+      <h1>Learning that<br><em>comes alive.</em></h1>
+      <p>Your classroom, your pace, your AI teaching companion.</p>
+      <div class="floating-note note-one"><i class="bi bi-chat-heart"></i><span>Ask. Explore. Understand.</span></div>
+      <div class="floating-note note-two"><i class="bi bi-play-circle"></i><span>Meet your AI lecturer</span></div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </div>
+    <div class="login-foot">Learn without limits. Grow with confidence.</div>
+  </div>
+  <div class="login-panel">
+    <button class="theme-toggle login-theme" id="loginTheme" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+    <div class="login-form-wrap">
+      <div class="mobile-brand brand"><span class="brand-mark"><i class="bi bi-stars"></i></span><span>irevosho</span></div>
+      <span class="eyebrow">WELCOME BACK</span>
+      <h2>Sign in to your<br><span>learning space.</span></h2>
+      <p class="muted">Continue where curiosity left off.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <div class="field"><i class="bi bi-envelope"></i><input id="email" type="email" placeholder="you@example.com" required></div>
+        <label for="password">Password</label>
+        <div class="field"><i class="bi bi-lock"></i><input id="password" type="password" placeholder="Enter your password" required><button type="button" class="field-action" id="showPassword"><i class="bi bi-eye"></i></button></div>
+        <div class="form-meta"><label class="check"><input type="checkbox"> <span>Remember me</span></label><a href="#" id="forgotLink">Forgot password?</a></div>
+        <button class="btn btn-primary btn-full" type="submit">Sign in <i class="bi bi-arrow-right"></i></button>
+      </form>
+
+      <p class="login-legal">By continuing, you agree to Irevosho's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+    </div>
+    <div class="register-form-wrap hidden" id="registerView">
+  <span class="eyebrow">JOIN IREVOSHO</span>
+  <h2>Create your<br><span>learning account.</span></h2>
+  <p class="muted">Your next learning experience starts here.</p>
+
+  <form id="registerForm">
+    <label for="firstName">First name</label>
+    <div class="field">
+      <i class="bi bi-person"></i>
+      <input id="firstName" name="first_name" type="text" placeholder="First name" required>
+    </div>
+
+    <label for="lastName">Last name</label>
+    <div class="field">
+      <i class="bi bi-person"></i>
+      <input id="lastName" name="last_name" type="text" placeholder="Last name" required>
+    </div>
+
+    <label for="otherNames">Other names (optional)</label>
+    <div class="field">
+      <i class="bi bi-person"></i>
+      <input id="otherNames" name="other_names" type="text" placeholder="Other names">
+    </div>
+
+    <label for="regEmail">Email address</label>
+    <div class="field">
+      <i class="bi bi-envelope"></i>
+      <input id="regEmail" name="email" type="email" placeholder="you@example.com" required>
+    </div>
+
+    <label for="regRole">Account type</label>
+    <div class="field">
+      <i class="bi bi-mortarboard"></i>
+      <select id="regRole" name="role" required>
+        <option value="student">Student</option>
+        <option value="lecturer">Lecturer</option>
+      </select>
+    </div>
+
+    <label for="regPassword">Password</label>
+    <div class="field">
+      <i class="bi bi-lock"></i>
+      <input id="regPassword" name="password" type="password" placeholder="At least 8 characters" required>
+    </div>
+
+    <label for="confirmPassword">Confirm password</label>
+    <div class="field">
+      <i class="bi bi-shield-lock"></i>
+      <input id="confirmPassword" type="password" placeholder="Enter password again" required>
+    </div>
+
+    <button class="btn btn-primary btn-full" type="submit">
+      Create account <i class="bi bi-arrow-right"></i>
+    </button>
+  </form>
+
+  <p class="login-legal">
+    Already have an account?
+    <a href="#" id="showLogin">Sign in</a>
+  </p>
+</div>
+  </div>
+</section>
+
+<div id="appView" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark"><i class="bi bi-stars"></i></span><span>irevosho</span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav-menu">
+      <button class="nav-link active" data-page="overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></button>
+      <button class="nav-link" data-page="classroom"><i class="bi bi-camera-video"></i><span>AI Classroom</span><span class="nav-new">AI</span></button>
+      <button class="nav-link" data-page="courses"><i class="bi bi-journals"></i><span>My courses</span></button>
+      <button class="nav-link" data-page="materials"><i class="bi bi-folder2-open"></i><span>Learning materials</span></button>
+      <button class="nav-link" data-page="quizzes"><i class="bi bi-patch-question"></i><span>Quizzes & tests</span></button>
+      <button class="nav-link" data-page="progress"><i class="bi bi-graph-up-arrow"></i><span>My progress</span></button>
+      <div class="workspace-label nav-gap">CLASS MANAGEMENT</div>
+      <button class="nav-link" data-page="live"><i class="bi bi-calendar2-week"></i><span>Live classes</span></button>
+      <button class="nav-link lecturer-only" data-page="manage"><i class="bi bi-easel2"></i><span>Class studio</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon"><i class="bi bi-headset"></i></div><b>Need a hand?</b><p>We're here to help you get the most out of Irevosho.</p><a href="#" id="helpLink">Visit help centre <i class="bi bi-arrow-up-right"></i></a></div>
+      <button class="nav-link" data-page="settings"><i class="bi bi-gear"></i><span>Settings</span></button>
+      <button class="nav-link logout" id="logoutBtn"><i class="bi bi-box-arrow-left"></i><span>Log out</span></button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuToggle"><i class="bi bi-list"></i></button>
+      <div class="breadcrumb"><span>Workspace</span><i class="bi bi-chevron-right"></i><b id="pageCrumb">Overview</b></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="topTheme" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+        <button class="icon-btn notification" aria-label="Notifications"><i class="bi bi-bell"></i><span></span></button>
+        <div class="profile-chip"><div class="avatar" id="userInitials">JD</div><div><b id="userName">Jordan Doe</b><small id="userRole">Student</small></div><i class="bi bi-chevron-down"></i></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><span class="eyebrow" id="dateGreeting">YOUR LEARNING SPACE</span><h1>Good to see you, <span id="welcomeName">Jordan</span> <span class="wave">✦</span></h1><p class="muted">Ready to make today a little smarter?</p></div><button class="btn btn-primary" data-goto="classroom"><i class="bi bi-stars"></i> Enter AI classroom</button></div>
+        <div class="hero-banner"><div class="hero-content"><span class="hero-tag"><i class="bi bi-sparkle"></i> YOUR AI TEACHING COMPANION</span><h2>Curiosity looks good<br>on you.</h2><p>Ask questions, explore new topics and learn at a pace that works for you.</p><button class="btn btn-white" data-goto="classroom">Meet your AI lecturer <i class="bi bi-arrow-up-right"></i></button></div><div class="hero-visual"><div class="halo"></div><div class="avatar-illustration"><i class="bi bi-person-video3"></i><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="avatar-caption"><i class="bi bi-soundwave"></i> Ready to teach</span></div></div></div>
+        <div class="section-heading"><div><h3>Your learning at a glance</h3><p class="muted">A little progress adds up to a lot.</p></div><a href="#" data-goto="progress">View progress <i class="bi bi-arrow-right"></i></a></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon pink"><i class="bi bi-journals"></i></div><span>Enrolled courses</span><strong>06</strong><small><i class="bi bi-arrow-up-right"></i> 2 in progress</small></article>
+          <article class="stat-card"><div class="stat-icon purple"><i class="bi bi-check2-circle"></i></div><span>Lessons completed</span><strong>24</strong><small>Keep the momentum going</small></article>
+          <article class="stat-card"><div class="stat-icon blue"><i class="bi bi-clock-history"></i></div><span>Learning hours</span><strong>18.5</strong><small>This semester</small></article>
+          <article class="stat-card"><div class="stat-icon peach"><i class="bi bi-award"></i></div><span>Average quiz score</span><strong>86%</strong><small><i class="bi bi-arrow-up-right"></i> Looking good</small></article>
+        </div>
+        <div class="content-grid">
+          <div class="panel courses-panel"><div class="panel-heading"><div><h3>Pick up where you left off</h3><p class="muted">Your recently opened courses</p></div><button class="text-button" data-goto="courses">All courses <i class="bi bi-arrow-right"></i></button></div>
+            <div class="course-row"><div class="course-art art-lilac"><i class="bi bi-code-slash"></i></div><div class="course-info"><b>Introduction to Programming</b><small>CSC 201 · 8 lessons</small><div class="progress-line"><span style="width:72%"></span></div><small>72% completed</small></div><button class="round-arrow" data-goto="classroom"><i class="bi bi-arrow-up-right"></i></button></div>
+            <div class="course-row"><div class="course-art art-pink"><i class="bi bi-shield-lock"></i></div><div class="course-info"><b>Fundamentals of Cybersecurity</b><small>CYS 203 · 10 lessons</small><div class="progress-line"><span style="width:45%"></span></div><small>45% completed</small></div><button class="round-arrow" data-goto="classroom"><i class="bi bi-arrow-up-right"></i></button></div>
+            <div class="course-row"><div class="course-art art-blue"><i class="bi bi-database"></i></div><div class="course-info"><b>Database Management</b><small>CSC 205 · 12 lessons</small><div class="progress-line"><span style="width:28%"></span></div><small>28% completed</small></div><button class="round-arrow" data-goto="classroom"><i class="bi bi-arrow-up-right"></i></button></div>
+          </div>
+          <div class="panel schedule-panel"><div class="panel-heading"><div><h3>Coming up</h3><p class="muted">Your next learning sessions</p></div><i class="bi bi-calendar3 panel-symbol"></i></div><div class="schedule-item"><div class="date-box"><b>06</b><small>DEC</small></div><div><b>Database Systems</b><small>10:00 AM · Google Meet</small><span class="session-label">Lecturer-led class</span></div></div><div class="schedule-item"><div class="date-box"><b>08</b><small>DEC</small></div><div><b>Cybersecurity revision</b><small>Anytime · AI Classroom</small><span class="session-label ai-label">Self-paced AI lesson</span></div></div><button class="btn btn-outline btn-full" data-goto="live">View class schedule</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-classroom">
+        <div class="page-title-row"><div><span class="eyebrow">YOUR INTERACTIVE LEARNING SPACE</span><h1>AI Classroom</h1><p class="muted">Learn with your AI lecturer, ask questions and explore ideas.</p></div><span class="live-pill"><i></i> AI lecturer available</span></div>
+        <div class="classroom-layout"><div class="lecturer-stage"><div class="stage-top"><span><i class="bi bi-stars"></i> IREVOSHO AI LECTURER</span><span class="stage-status">Ready to teach</span></div><div class="lecturer-placeholder"><div class="lecturer-glow"></div><div class="lecturer-avatar"><i class="bi bi-person-video3"></i></div><h2>Your AI lecturer</h2><p>Your interactive teaching companion will appear here.</p><small>HeyGen LiveAvatar connection will be added during integration.</small></div><div class="stage-controls"><button class="control-btn"><i class="bi bi-mic"></i><span>Mic</span></button><button class="control-btn"><i class="bi bi-camera-video"></i><span>Camera</span></button><button class="control-btn"><i class="bi bi-chat-left-text"></i><span>Chat</span></button><button class="control-btn end-control"><i class="bi bi-box-arrow-right"></i><span>Leave</span></button></div></div>
+          <div class="chat-panel"><div class="chat-head"><div class="mini-avatar"><i class="bi bi-stars"></i></div><div><b>AI Learning Assistant</b><small><i></i> Ready to help</small></div><button class="icon-btn"><i class="bi bi-three-dots"></i></button></div><div class="chat-messages" id="chatMessages"><div class="chat-date">TODAY</div><div class="message assistant"><span class="message-avatar"><i class="bi bi-stars"></i></span><div><p>Hello! I'm your Irevosho AI learning assistant. What would you like to learn today?</p><small>Just now</small></div></div><div class="suggestion-title">TRY ASKING</div><div class="suggestions"><button>Explain a difficult topic</button><button>Give me a practical example</button><button>Quiz me on a lesson</button></div></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask your AI lecturer anything..." autocomplete="off"><button class="send-btn" type="submit"><i class="bi bi-arrow-up"></i></button></form><small class="demo-note">Demo interface · AI API connection not yet configured</small></div></div>
+      </section>
+
+      <section class="page" id="page-courses"><div class="page-title-row"><div><span class="eyebrow">YOUR ACADEMIC SPACE</span><h1>My courses</h1><p class="muted">All your courses, organised in one place.</p></div><button class="btn btn-primary lecturer-only"><i class="bi bi-plus-lg"></i> Add course</button></div><div class="filter-row"><button class="filter active">All courses <span>6</span></button><button class="filter">In progress</button><button class="filter">Completed</button></div><div class="course-grid"><article class="course-card"><div class="course-cover cover-one"><i class="bi bi-code-square"></i><span>CSC 201</span></div><div class="course-card-body"><span class="course-category">COMPUTER SCIENCE</span><h3>Introduction to Programming</h3><p>Build a strong foundation in programming concepts and problem-solving.</p><div class="card-progress"><span>Progress</span><b>72%</b></div><div class="progress-line"><span style="width:72%"></span></div><button class="btn btn-outline btn-full" data-goto="classroom">Continue learning</button></div></article><article class="course-card"><div class="course-cover cover-two"><i class="bi bi-shield-lock"></i><span>CYS 203</span></div><div class="course-card-body"><span class="course-category">CYBERSECURITY</span><h3>Fundamentals of Cybersecurity</h3><p>Explore digital security, threats, vulnerabilities and protection.</p><div class="card-progress"><span>Progress</span><b>45%</b></div><div class="progress-line"><span style="width:45%"></span></div><button class="btn btn-outline btn-full" data-goto="classroom">Continue learning</button></div></article><article class="course-card"><div class="course-cover cover-three"><i class="bi bi-database"></i><span>CSC 205</span></div><div class="course-card-body"><span class="course-category">COMPUTER SCIENCE</span><h3>Database Management</h3><p>Understand data modelling, relational databases and SQL.</p><div class="card-progress"><span>Progress</span><b>28%</b></div><div class="progress-line"><span style="width:28%"></span></div><button class="btn btn-outline btn-full" data-goto="classroom">Continue learning</button></div></article></div></section>
+
+      <section class="page" id="page-materials"><div class="page-title-row"><div><span class="eyebrow">YOUR STUDY LIBRARY</span><h1>Learning materials</h1><p class="muted">Course notes and resources shared by your lecturers.</p></div><button class="btn btn-primary lecturer-only" id="uploadBtn"><i class="bi bi-cloud-arrow-up"></i> Upload material</button></div><div class="panel"><div class="material-row"><div class="file-icon pdf"><i class="bi bi-file-earmark-pdf"></i></div><div class="material-info"><b>Introduction to Programming – Week 1</b><small>CSC 201 · PDF document · 2.4 MB</small></div><span class="file-date">Dec 01, 2026</span><button class="icon-btn"><i class="bi bi-download"></i></button></div><div class="material-row"><div class="file-icon doc"><i class="bi bi-file-earmark-word"></i></div><div class="material-info"><b>Cybersecurity Fundamentals Notes</b><small>CYS 203 · DOCX document · 1.1 MB</small></div><span class="file-date">Nov 28, 2026</span><button class="icon-btn"><i class="bi bi-download"></i></button></div><div class="material-row"><div class="file-icon pdf"><i class="bi bi-file-earmark-pdf"></i></div><div class="material-info"><b>Database Systems – Course Outline</b><small>CSC 205 · PDF document · 860 KB</small></div><span class="file-date">Nov 25, 2026</span><button class="icon-btn"><i class="bi bi-download"></i></button></div></div></section>
+
+      <section class="page" id="page-quizzes"><div class="page-title-row"><div><span class="eyebrow">CHECK YOUR UNDERSTANDING</span><h1>Quizzes & tests</h1><p class="muted">Practise what you've learned and build confidence.</p></div><button class="btn btn-primary" id="startQuiz"><i class="bi bi-stars"></i> Generate a practice quiz</button></div><div class="quiz-grid"><article class="panel quiz-card"><div class="quiz-icon pink"><i class="bi bi-code-slash"></i></div><span class="quiz-status">READY</span><h3>Programming basics</h3><p>Test your understanding of variables, data types and operators.</p><div class="quiz-meta"><span><i class="bi bi-question-circle"></i> 10 questions</span><span><i class="bi bi-clock"></i> 15 mins</span></div><button class="btn btn-outline btn-full quiz-start">Start quiz</button></article><article class="panel quiz-card"><div class="quiz-icon purple"><i class="bi bi-shield-check"></i></div><span class="quiz-status done">COMPLETED</span><h3>Cybersecurity essentials</h3><p>Review core concepts of information security and online safety.</p><div class="quiz-meta"><span><i class="bi bi-check-circle"></i> Score: 86%</span><span><i class="bi bi-clock"></i> 12 mins</span></div><button class="btn btn-outline btn-full quiz-start">Review answers</button></article></div></section>
+
+      <section class="page" id="page-progress"><div class="page-title-row"><div><span class="eyebrow">SMALL STEPS, BIG GROWTH</span><h1>My progress</h1><p class="muted">See how far you've come in your learning journey.</p></div><span class="date-select">This semester <i class="bi bi-chevron-down"></i></span></div><div class="stats-grid"><article class="stat-card"><div class="stat-icon purple"><i class="bi bi-check2-circle"></i></div><span>Lessons completed</span><strong>24</strong><small>Out of 38 lessons</small></article><article class="stat-card"><div class="stat-icon pink"><i class="bi bi-clock"></i></div><span>Time spent learning</span><strong>18.5h</strong><small>This semester</small></article><article class="stat-card"><div class="stat-icon peach"><i class="bi bi-trophy"></i></div><span>Average score</span><strong>86%</strong><small>Across completed quizzes</small></article></div><div class="panel progress-detail"><h3>Course completion</h3><p class="muted">Your progress across enrolled courses.</p><div class="big-progress-row"><span>Introduction to Programming</span><b>72%</b><div class="progress-line"><span style="width:72%"></span></div></div><div class="big-progress-row"><span>Fundamentals of Cybersecurity</span><b>45%</b><div class="progress-line"><span style="width:45%"></span></div></div><div class="big-progress-row"><span>Database Management</span><b>28%</b><div class="progress-line"><span style="width:28%"></span></div></div></div></section>
+
+      <section class="page" id="page-live"><div class="page-title-row"><div><span class="eyebrow">LEARN TOGETHER</span><h1>Live classes</h1><p class="muted">Join scheduled classes hosted by your human lecturers.</p></div><button class="btn btn-primary lecturer-only" id="scheduleBtn"><i class="bi bi-plus-lg"></i> Schedule a class</button></div><div class="panel live-class-card"><div class="live-date"><b>06</b><span>DEC</span></div><div class="live-info"><span class="session-label">UPCOMING · LECTURER-LED</span><h3>Database Systems</h3><p>Dr. A. Lecturer · CSC 205</p><small><i class="bi bi-clock"></i> 10:00 AM – 11:30 AM</small></div><button class="btn btn-primary" id="joinMeet">Join Google Meet <i class="bi bi-box-arrow-up-right"></i></button></div><div class="panel live-class-card"><div class="live-date"><b>10</b><span>DEC</span></div><div class="live-info"><span class="session-label">UPCOMING · LECTURER-LED</span><h3>Software Engineering Principles</h3><p>Dr. B. Lecturer · SWE 301</p><small><i class="bi bi-clock"></i> 1:00 PM – 2:00 PM</small></div><button class="btn btn-outline" id="joinMeet2">Class link pending</button></div><div class="note-box"><i class="bi bi-info-circle"></i><span>AI-led lessons happen in the AI Classroom. Google Meet is reserved for scheduled classes with your human lecturers.</span></div></section>
+
+      <section class="page" id="page-manage"><div class="page-title-row"><div><span class="eyebrow">LECTURER WORKSPACE</span><h1>Interactive Class Studio</h1><p class="muted">Manage your courses, learning materials and scheduled classes.</p></div><button class="btn btn-primary" id="newCourse"><i class="bi bi-plus-lg"></i> Create course</button></div><div class="stats-grid"><article class="stat-card"><div class="stat-icon purple"><i class="bi bi-people"></i></div><span>Enrolled students</span><strong>128</strong><small>Across your courses</small></article><article class="stat-card"><div class="stat-icon pink"><i class="bi bi-journals"></i></div><span>Active courses</span><strong>04</strong><small>Currently running</small></article><article class="stat-card"><div class="stat-icon blue"><i class="bi bi-file-earmark"></i></div><span>Learning materials</span><strong>32</strong><small>Uploaded resources</small></article></div><div class="panel"><div class="panel-heading"><div><h3>Course management</h3><p class="muted">Your current teaching spaces</p></div></div><div class="material-row"><div class="course-art art-lilac small-art"><i class="bi bi-code-slash"></i></div><div class="material-info"><b>Introduction to Programming</b><small>CSC 201 · 48 students</small></div><span class="status-tag">Active</span><button class="icon-btn"><i class="bi bi-three-dots"></i></button></div><div class="material-row"><div class="course-art art-pink small-art"><i class="bi bi-shield-lock"></i></div><div class="material-info"><b>Fundamentals of Cybersecurity</b><small>CYS 203 · 36 students</small></div><span class="status-tag">Active</span><button class="icon-btn"><i class="bi bi-three-dots"></i></button></div></div></section>
+      <section class="page" id="page-settings">
+    <div class="page-title-row">
+        <div>
+            <span class="eyebrow">MAKE IT YOURS</span>
+            <h1>Settings</h1>
+            <p class="muted">Manage your account and appearance preferences.</p>
+        </div>
+    </div>
+
+    <div class="panel settings-panel">
+
+        <div class="settings-row">
+            <div>
+                <b>Appearance</b>
+                <p class="muted">Choose the look that feels right for you.</p>
+            </div>
+            <div class="theme-options">
+                <button class="theme-choice active" data-set-theme="light">
+                    <i class="bi bi-sun"></i> Light
+                </button>
+                <button class="theme-choice" data-set-theme="dark">
+                    <i class="bi bi-moon-stars"></i> Dark
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <b>Account details</b>
+                <p class="muted">Your profile information.</p>
+            </div>
+            <div class="account-info">
+                <b id="settingsUserName">Loading...</b>
+                <p class="muted" id="settingsUserEmail"></p>
+                <span class="muted" id="settingsUserRole"></span>
+            </div>
+        </div>
+
+        <div class="settings-row">
+            <div>
+                <b>AI learning preferences</b>
+                <p class="muted">Choose how your AI lecturer communicates with you.</p>
+            </div>
+            <select id="aiLearningPreference">
+                <option value="text_video">Text and video</option>
+                <option value="text_only">Text only</option>
+                <option value="video_voice">Video and voice</option>
+            </select>
+        </div>
+
+    </div>
+</section>
+<!-- HELP CENTRE PAGE -->
+<section class="page" id="page-help">
+
+    <div class="page-title-row">
+        <div>
+            <span class="eyebrow">WE'RE HERE TO HELP</span>
+            <h1>Help Centre</h1>
+            <p class="muted">Find answers and learn how to get the best out of IREVOSHO.</p>
+        </div>
+    </div>
+
+    <div class="help-hero panel">
+        <div class="help-hero-content">
+            <span class="eyebrow">IREVOSHO SUPPORT</span>
+            <h2>How can we help you today?</h2>
+            <p>Search for answers, explore guides and get help with your learning space.</p>
+
+            <div class="help-search">
+                <i class="bi bi-search"></i>
+                <input type="search" id="helpSearch"
+                    placeholder="Search for help...">
+            </div>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <div class="section-heading">
+            <div>
+                <h2>Browse help topics</h2>
+                <p class="muted">Explore guides by category.</p>
+            </div>
+        </div>
+
+        <div class="help-categories">
+
+            <button class="help-category" data-help-category="getting-started">
+                <i class="bi bi-rocket-takeoff"></i>
+                <b>Getting started</b>
+                <span>Registration, login and navigation</span>
+            </button>
+
+            <button class="help-category" data-help-category="ai-classroom">
+                <i class="bi bi-robot"></i>
+                <b>AI classroom</b>
+                <span>AI lecturer and interactive lessons</span>
+            </button>
+
+            <button class="help-category" data-help-category="courses">
+                <i class="bi bi-book"></i>
+                <b>Courses and learning</b>
+                <span>Materials, quizzes and progress</span>
+            </button>
+
+            <button class="help-category" data-help-category="account">
+                <i class="bi bi-person-gear"></i>
+                <b>Account and settings</b>
+                <span>Profile and preferences</span>
+            </button>
+
+        </div>
+    </div>
+
+    <div class="help-section">
+        <div class="section-heading">
+            <div>
+                <h2>Frequently asked questions</h2>
+                <p class="muted">Quick answers to common questions.</p>
+            </div>
+        </div>
+
+        <div class="help-faq-list" id="helpFaqList">
+
+            <details class="help-faq" data-category="getting-started">
+                <summary>How do I create an IREVOSHO account?</summary>
+                <p>Open the registration page, enter your details, choose your role and create a password. You can then log in with your registered email and password.</p>
+            </details>
+
+            <details class="help-faq" data-category="getting-started">
+                <summary>How do I log in?</summary>
+                <p>Enter your registered email address and password on the login page.</p>
+            </details>
+
+            <details class="help-faq" data-category="ai-classroom">
+                <summary>What is the AI classroom?</summary>
+                <p>The AI classroom is designed to provide interactive teaching through AI-generated lessons, explanations and a virtual lecturer.</p>
+            </details>
+
+            <details class="help-faq" data-category="ai-classroom">
+                <summary>Can I interact with the AI lecturer?</summary>
+                <p>The planned classroom experience includes asking questions and interacting with lesson content. Available interactions depend on the features currently enabled.</p>
+            </details>
+
+            <details class="help-faq" data-category="courses">
+                <summary>Where can I find my learning materials?</summary>
+                <p>Learning materials will be accessible through the relevant course and classroom sections once those features are enabled.</p>
+            </details>
+
+            <details class="help-faq" data-category="account">
+                <summary>How do I change my appearance?</summary>
+                <p>Open Settings and select either Light or Dark mode.</p>
+            </details>
+
+            <details class="help-faq" data-category="account">
+                <summary>How do I change my AI learning preference?</summary>
+                <p>Open Settings and select your preferred learning format. Your selection is saved to your account.</p>
+            </details>
+
+        </div>
+
+        <p id="helpNoResults" class="muted hidden">
+            No matching help articles found.
+        </p>
+    </div>
+
+    <div class="help-contact panel">
+        <div>
+            <span class="eyebrow">NEED MORE HELP?</span>
+            <h2>Still have questions?</h2>
+            <p class="muted">We're working to make your IREVOSHO experience better.</p>
+        </div>
+        <a href="mailto:support@irevosho.com" class="btn btn-primary">
+            <i class="bi bi-envelope"></i> Contact support
+        </a>
+    </div>
+
+</section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
