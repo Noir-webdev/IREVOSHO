@@ -16,3 +16,4 @@ Thumbs.db
 # Database backups
 *.sql
 *.sqlite
+test_db.php
